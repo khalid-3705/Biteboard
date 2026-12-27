@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@theme {
+  --color-cream: #fff8f1;
+  --color-cream-dark: #f7ebdf;
+  --color-ink: #1d1512;
+  --color-ink-soft: #4b3e36;
+  --color-muted: #85756b;
+  --color-line: #efe1d3;
+  --color-line-dark: #e2d0bf;
+  --color-flame: #e8451f;
+  --color-flame-dark: #c43612;
+  --color-flame-soft: #fff0e9;
+  --color-ember: #ffb25b;
+  --color-gold: #f5a524;
+  --color-basil: #1c7c54;
+  --color-basil-soft: #e8f6ef;
+  --color-danger: #c62f2f;
+  --color-danger-soft: #fdecec;
+  --color-plum: #5b3a8c;
+  --color-plum-soft: #f1ebfa;
+
+  --shadow-card: 0 1px 2px rgba(29, 21, 18, 0.04), 0 10px 30px -18px rgba(29, 21, 18, 0.25);
+  --shadow-pop: 0 24px 70px -24px rgba(29, 21, 18, 0.45);
+  --shadow-float: 0 16px 40px -16px rgba(232, 69, 31, 0.45);
+
+  --radius-4xl: 2rem;
+
+  --animate-fade-up: bb-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: bb-fade-in 0.3s ease both;
+  --animate-pop: bb-pop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-up: bb-slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bb-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bb-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bb-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    background: #ffd6c4;
+    color: #1d1512;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-white;
+    box-shadow: var(--shadow-card);
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line-dark bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors focus:border-flame focus:outline-none focus:ring-4 focus:ring-flame/10;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold tracking-wide text-ink-soft;
+  }
+
+  .eyebrow {
+    @apply text-[12px] font-bold uppercase tracking-[0.18em] text-flame;
+  }
+
+  .link-underline {
+    @apply underline decoration-line-dark decoration-2 underline-offset-4 transition-colors hover:decoration-flame;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(232, 69, 31, 0.16) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
