@@ -4,7 +4,7 @@
 
 BiteBoard is a food discovery, verified-review and ordering web app for Bengaluru. It brings restaurant discovery, editorial-grade review browsing and a full delivery checkout into one product — where **every review is tied to a real, delivered order**.
 
-- **Live app:** _see the deployment link at the top of the repository / final hand-off_
+- **Live app:** <https://biteboard-nine.vercel.app>
 - **Repository:** <https://github.com/khalid-3705/Biteboard>
 
 ---
